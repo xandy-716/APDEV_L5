@@ -1,0 +1,104 @@
+# Program Name: dbsrc
+# Course: it 3883 sect w01
+# Student Name: Xander Gay
+# Assignment Number: 5
+# Due Date: 11/16/25
+
+import sqlite3
+
+conn = sqlite3.connect('temperatures')
+cursor = conn.cursor()
+file_path = "Desktop/APDEV_PROJ5/Assignment5input.txt"
+file = open(file_path, "r")
+cursor.execute("drop table if exists temperatures")
+
+table_init = """
+    create table temperatures (
+        ID integer primary key autoincrement,
+        DAY string not null,
+        TEMPERATURE float not null
+    );
+"""
+cursor.execute(table_init)
+
+mon_count = 0
+mon_sum = 0
+mon_avg = 0
+tue_count = 0
+tue_sum = 0
+tue_avg = 0
+wed_count = 0
+wed_sum = 0
+wed_avg = 0
+thu_count = 0
+thu_sum = 0
+thu_avg = 0
+fri_count = 0
+fri_sum = 0
+fri_avg = 0
+sat_count = 0
+sat_sum = 0
+sat_avg = 0
+sun_count = 0
+sun_sum = 0
+sun_avg = 0
+
+for line in file:
+    data = line.split()
+    dayofweek = data[0]
+    temp = data[1]
+
+    match dayofweek:
+        case "Monday":
+            mon_count += 1
+            mon_sum += float(data[1])
+        case "Tuesday":
+            tue_count += 1
+            tue_sum += float(data[1])
+        case "Wednesday":
+            wed_count += 1
+            wed_sum += float(data[1])
+        case "Thursday":
+            thu_count += 1
+            thu_sum += float(data[1])
+        case "Friday":
+            fri_count += 1
+            fri_sum += float(data[1])
+        case "Saturday":
+            sat_count += 1
+            sat_sum += float(data[1])
+        case "Sunday":
+            sun_count += 1
+            sun_sum += float(data[1])
+
+    dataset_tuple = "(NULL, '"+dayofweek+"',"+temp+")"
+    table_insert = "insert into temperatures (ID,DAY,TEMPERATURE) values "+dataset_tuple
+    cursor.execute(table_insert)
+
+
+
+
+# table_select = "select * from temperatures"
+# cursor.execute(table_select)
+# table_obj = cursor.fetchall()
+# for row in table_obj:
+#     print(row)
+
+mon_avg = mon_sum / mon_count
+tue_avg = tue_sum / tue_count
+wed_avg = wed_sum / wed_count
+thu_avg = thu_sum / thu_count
+fri_avg = fri_sum / fri_count
+sat_avg = sat_sum / sat_count
+sun_avg = sun_sum / sun_count
+
+print("temperature data")
+
+print("Thu:  Entries: "+str(thu_count)+", Average: "+str(round(thu_avg, 2)))
+print("Sun:  Entries: "+str(sun_count)+", Average: "+str(round(sun_avg, 2)))
+
+
+conn.close()
+
+# tried to read in file and insert data one by one, cannot get working. 
+# try reading all into a dict object then insert entire dict in
